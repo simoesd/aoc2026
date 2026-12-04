@@ -5,7 +5,33 @@ M.get_input = function(day)
 end
 
 M.solve = function(fn, day)
-    vim.notify(fn(M.get_input(day)))
+    local input = M.get_input(day)
+    local start_time = os.clock()
+    local solution = fn(input)
+    local duration = os.clock() - start_time
+    vim.notify("Solution: " .. solution)
+    vim.notify("Runtime: " .. duration .. "s")
+end
+
+M.test = function(fn, tests)
+    local passed = 0
+    for _, test in pairs(tests) do
+        local split_input = {}
+        for line in test.input:gmatch("([^\r\n]+)") do
+            split_input[#split_input + 1] = line
+        end
+        local res = fn(split_input)
+        local pass = vim.inspect(res) == vim.inspect(test.answer)
+        if pass then
+            passed = passed + 1
+        else
+            vim.notify("Failed with following input:")
+            vim.notify(vim.inspect(split_input))
+            vim.notify("Expected: " .. vim.inspect(test.answer))
+            vim.notify("Received: " .. vim.inspect(res))
+        end
+    end
+    vim.notify("Passed " .. passed .. "/" .. #tests)
 end
 
 return M
