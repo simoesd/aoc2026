@@ -34,4 +34,15 @@ M.test = function(fn, tests)
     vim.notify("Passed " .. passed .. "/" .. #tests)
 end
 
+M.pretty_print_matrix = function(matrix)
+    local res = ""
+    for i = 1, #matrix do
+        for j = 1, #matrix[i] do
+            res = res .. matrix[i][j]
+        end
+        res = res .. "\n"
+    end
+    vim.notify(res)
+end
+
 return M
