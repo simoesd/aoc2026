@@ -34,7 +34,7 @@ M.test = function(fn, tests)
     vim.notify("Passed " .. passed .. "/" .. #tests)
 end
 
-M.pretty_print_matrix = function(matrix)
+M.pretty_print_matrix = function(matrix, str_repl)
     local res = ""
     for i = 1, #matrix do
         for j = 1, #matrix[i] do
@@ -42,7 +42,24 @@ M.pretty_print_matrix = function(matrix)
         end
         res = res .. "\n"
     end
+    if str_repl ~= nil then
+        for orig, repl in pairs(str_repl) do
+            res, _ = res:gsub(orig, repl)
+        end
+    end
     vim.notify(res)
+end
+
+M.clone_table = function(t)
+    local clone = {}
+    if type(t) == "table" then
+        for k, v in pairs(t) do
+            clone[k] = M.clone_table(v)
+        end
+    else
+        clone = t
+    end
+    return clone
 end
 
 return M
