@@ -17,7 +17,11 @@ M.test = function(fn, tests)
     local passed = 0
     for _, test in pairs(tests) do
         local split_input = {}
-        for line in test.input:gmatch("([^\r\n]+)") do
+        local input = test.input
+        if input:sub(-1) ~= "\n" then
+            input = input .. "\n"
+        end
+        for line in input:gmatch("(.-)\r?\n") do
             split_input[#split_input + 1] = line
         end
         local res = fn(split_input)
